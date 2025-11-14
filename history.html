@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scan History — Sustainable Food Tracker</title>
+  <style>
+    :root{
+      --page-bg:#fbf9f7;
+      --hero-start:#2bc07c;
+      --hero-end:#20b38c;
+      --card:#ffffff;
+      --muted:#7a8a85;
+      --accent:#11a0f2;
+      --gold:#f6a623;
+      --green:#12b07a;
+      --radius:14px;
+      --soft-shadow: 0 10px 30px rgba(16,40,30,0.06);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--page-bg);
+      color:#16302f;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* HERO */
+    .hero{
+      background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
+      padding:32px 20px 36px;
+      color:#fff;
+      border-bottom-left-radius:24px;
+      border-bottom-right-radius:24px;
+    }
+    .container{
+      width:100%;
+      max-width:980px;
+      margin:0 auto;
+    }
+    .hero-head{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .hero-head h1{
+      margin:0;font-size:22px;font-weight:700;
+    }
+    .hero-sub{margin:6px 0 0;color:rgba(255,255,255,0.95);font-size:13px}
+
+    .stats-row{
+      display:flex;
+      gap:12px;
+      margin-top:20px;
+      align-items:stretch;
+      flex-wrap:wrap;
+    }
+    .stat{
+      background:rgba(255,255,255,0.12);
+      padding:18px 16px;
+      border-radius:12px;
+      min-width:120px;
+      width:calc(33.333% - 8px);
+      box-shadow: 0 6px 18px rgba(10,20,18,0.04);
+      text-align:center;
+    }
+    .stat .big{font-size:20px;font-weight:800;color:#fff;margin-top:6px}
+    .stat .label{font-size:13px;color:rgba(255,255,255,0.9);margin-top:6px}
+
+    @media (max-width:720px){
+      .stat{width:48%}
+    }
+    @media (max-width:420px){
+      .stat{width:100%}
+    }
+
+    /* MAIN CONTENT */
+    main{
+      max-width:980px;
+      margin:22px auto 120px;
+      padding:0 18px;
+    }
+    h2.section-title{
+      font-size:18px;
+      margin:6px 6px 18px;
+      font-weight:700;
+    }
+
+    /* activity list */
+    .activity-list{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      max-width:720px;
+      margin:0 auto;
+    }
+    .activity-card{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      background:var(--card);
+      border-radius:12px;
+      padding:16px;
+      box-shadow:var(--soft-shadow);
+      border:1px solid rgba(10,20,18,0.03);
+    }
+    .left{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .title{font-weight:700;font-size:16px}
+    .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+    .meta svg{opacity:0.9}
+
+    .badges{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+    .badge{
+      padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .badge.nutri{background:#e9fff4;color:var(--green)}
+    .badge.eco{background:#e8f6ff;color:var(--accent)}
+
+    .right{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:8px;
+      min-width:64px;
+    }
+    .points{
+      color:var(--gold);
+      font-weight:800;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-size:16px;
+    }
+    .points .icon{
+      width:20px;height:20px;border-radius:6px;background:rgba(246,166,35,0.08);display:inline-flex;align-items:center;justify-content:center;color:var(--gold);
+      font-weight:700;font-size:13px;
+    }
+
+    /* bottom nav */
+    .bottom-nav{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:12px;
+      width:96%;
+      max-width:980px;
+      background:rgba(255,255,255,1);
+      border-radius:16px;
+      padding:8px 18px;
+      box-shadow:0 18px 40px rgba(12,30,25,0.06);
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+      gap:10px;
+      border:1px solid rgba(10,20,18,0.04);
+    }
+    .nav-item{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:12px;text-decoration:none}
+    .nav-item.active{background:#e9fff4;padding:8px 12px;border-radius:12px;color:var(--green)}
+
+    /* small helpers */
+    .center{display:flex;align-items:center;justify-content:center}
+    @media (max-width:520px){
+      main{padding:0 12px}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" role="banner" aria-label="Page header">
+    <div class="container">
+      <div class="hero-head">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;font-weight:700;">📅</div>
+          <div>
+            <h1>Scan History</h1>
+            <div class="hero-sub">Track your sustainable choices</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row" role="list" aria-label="Statistics">
+        <div class="stat" role="listitem" aria-label="Total scans">
+          <div style="font-size:18px;opacity:0.95">📈</div>
+          <div class="big" id="totalScans">47</div>
+          <div class="label">Total Scans</div>
+        </div>
+
+        <div class="stat" role="listitem" aria-label="Average carbon">
+          <div style="font-size:18px;opacity:0.95">🍃</div>
+          <div class="big" id="avgCarbon">--</div>
+          <div class="label">Avg CO2e</div>
+        </div>
+
+        <div class="stat" role="listitem" aria-label="Low-Carbon percentage">
+          <div style="font-size:18px;opacity:0.95">🏅</div>
+          <div class="big" id="lowCarbonPercent">--</div>
+          <div class="label">Low-Carbon</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main role="main" class="container">
+    <h2 class="section-title">Recent Activity</h2>
+
+    <div class="activity-list" id="activityList" aria-live="polite">
+      <!-- JS will render cards here -->
+    </div>
+  </main>
+
+  <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+    <a href="Index.html" class="nav-item" aria-label="Home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 11.5L12 4l9 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 21h14V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="scan.html" class="nav-item" aria-label="Scan">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M21 3v7M3 21v-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>Scan</span>
+    </a>
+    <a href="history.html" class="nav-item active" aria-current="page" aria-label="History">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 12a9 9 0 1 0 9-9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7v6l4 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>History</span>
+    </a>
+    <a href="rewards.html" class="nav-item" aria-label="Rewards">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M12 2l2.5 6L20 9l-5 3.8L16 20l-4-2.5L8 20l1-7.2L4 9l5.5-1L12 2z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Rewards</span>
+    </a>
+  </nav>
+
+  <script>
+    const listEl = document.getElementById('activityList');
+
+    function createActivityCard(item, index){
+      const card = document.createElement('article');
+      card.className = 'activity-card';
+      card.tabIndex = 0;
+
+      // left
+      const left = document.createElement('div');
+      left.className = 'left';
+      const title = document.createElement('div');
+      title.className = 'title';
+      title.textContent = item.title;
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M7 10v6" stroke="#7a8a85" stroke-width="1.6" stroke-linecap="round"/><path d="M17 10v6" stroke="#7a8a85" stroke-width="1.6" stroke-linecap="round"/><path d="M12 3v4" stroke="#7a8a85" stroke-width="1.6" stroke-linecap="round"/></svg> ${item.time}`;
+      left.appendChild(title);
+      left.appendChild(meta);
+
+      // badges row
+      const badges = document.createElement('div');
+      badges.className = 'badges';
+      const nutri = document.createElement('span');
+      nutri.className = 'badge nutri';
+      nutri.textContent = 'Nutri ' + item.nutri;
+      const eco = document.createElement('span');
+      eco.className = 'badge eco';
+      eco.textContent = item.eco;
+      badges.appendChild(nutri);
+      badges.appendChild(eco);
+      if (typeof item.carbon === 'number'){
+        const c = document.createElement('span');
+        c.className = 'badge';
+        c.style.background = '#fff5e6';
+        c.style.color = '#9a6b00';
+        c.textContent = `${item.carbon.toFixed(2)} kg CO2e`;
+        badges.appendChild(c);
+      }
+      left.appendChild(badges);
+
+      // right
+      const right = document.createElement('div');
+      right.className = 'right';
+      const points = document.createElement('div');
+      points.className = 'points';
+      points.innerHTML = `<span class="icon">🏅</span> +${item.points}`;
+      right.appendChild(points);
+      const delBtn = document.createElement('button');
+      delBtn.textContent = 'Delete';
+      delBtn.setAttribute('aria-label','Delete');
+      delBtn.style.cssText = 'border:0;background:#f7f7f7;color:#666;border-radius:8px;padding:6px 10px;cursor:pointer;';
+      delBtn.addEventListener('click', (ev) => { ev.stopPropagation(); deleteHistory(index); });
+      right.appendChild(delBtn);
+
+      card.appendChild(left);
+      card.appendChild(right);
+
+      // click handler to view detail (demo)
+      card.addEventListener('click', () => {
+        alert(item.title + "\\n\\n" + "Nutrition: " + item.nutri + "\\nEco: " + item.eco + "\\nPoints: +" + item.points + "\\n\\n(Detail view demo)");
+      });
+
+      return card;
+    }
+
+    function renderList(){
+      listEl.innerHTML = '';
+      let items = [];
+      try{
+        items = JSON.parse(localStorage.getItem('historyScans')||'[]');
+      }catch(e){ items = []; }
+      if (!items.length) {
+        // fallback to small demo list for first load
+        items = [
+          { title: "Organic Apples", time: "Today, 14:30", nutri: "A", eco: "Eco A", points: 15 },
+          { title: "Almond Milk", time: "Yesterday, 18:45", nutri: "A", eco: "Eco C", points: 10 }
+        ];
+      }
+      items.forEach((a, i) => listEl.appendChild(createActivityCard(a, i)));
+      // update totals
+      document.getElementById('totalScans').textContent = items.length;
+      const withCarbon = items.filter(i => typeof i.carbon === 'number');
+      if (withCarbon.length){
+        const avg = withCarbon.reduce((s,i)=>s + i.carbon, 0) / withCarbon.length;
+        document.getElementById('avgCarbon').textContent = avg.toFixed(2) + ' kg';
+        const low = withCarbon.filter(i => i.carbon <= 0.7).length;
+        const pct = Math.round((low/withCarbon.length)*100);
+        document.getElementById('lowCarbonPercent').textContent = pct + '%';
+      } else {
+        document.getElementById('avgCarbon').textContent = '--';
+        document.getElementById('lowCarbonPercent').textContent = '--';
+      }
+    }
+
+    function deleteHistory(index){
+      const items = JSON.parse(localStorage.getItem('historyScans')||'[]');
+      if (index>=0 && index<items.length) {
+        items.splice(index,1);
+        localStorage.setItem('historyScans', JSON.stringify(items));
+        renderList();
+      }
+    }
+
+    // init
+    renderList();
+  </script>
+</body>
+</html>

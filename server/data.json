@@ -1,0 +1,279 @@
+{
+  "recent": [
+    {
+      "title": "https://qr.page/g/2A5Fdgo3zgs",
+      "health": "D",
+      "eco": "Eco D",
+      "barcode": "https://qr.page/g/2A5Fdgo3zgs",
+      "time": "15/11/2025, 3:08:43 am"
+    },
+    {
+      "title": "https://qr.page/g/2A5Fdgo3zgs",
+      "health": "D",
+      "eco": "Eco A",
+      "barcode": "https://qr.page/g/2A5Fdgo3zgs",
+      "time": "15/11/2025, 3:08:10 am"
+    },
+    {
+      "title": "Product 8906023416366",
+      "health": "A",
+      "eco": "Eco B",
+      "barcode": "8906023416366",
+      "time": "15/11/2025, 3:08:02 am"
+    },
+    {
+      "title": "PEPSICO.",
+      "health": "E",
+      "eco": "Eco B",
+      "barcode": "8901491001854",
+      "time": "15/11/2025, 3:07:29 am"
+    },
+    {
+      "title": "PEPSICO.",
+      "health": "E",
+      "eco": "Eco D",
+      "barcode": "8901491001854",
+      "time": "15/11/2025, 3:07:15 am"
+    },
+    {
+      "title": "Milk",
+      "health": "UNKNOWN",
+      "eco": "Eco B",
+      "barcode": "020357122682",
+      "time": "15/11/2025, 3:03:23 am"
+    },
+    {
+      "title": "PEPSICO.",
+      "health": "E",
+      "eco": "Eco C",
+      "barcode": "8901491001854",
+      "time": "15/11/2025, 3:01:17 am"
+    },
+    {
+      "title": "Product 8906023416366",
+      "health": "C",
+      "eco": "Eco C",
+      "barcode": "8906023416366",
+      "time": "15/11/2025, 3:00:41 am"
+    },
+    {
+      "title": "Masala Munch",
+      "health": "E",
+      "eco": "Eco B",
+      "barcode": "8901491361026",
+      "time": "15/11/2025, 2:29:22 am"
+    },
+    {
+      "title": "Diet Coke Can 250ml",
+      "health": "C",
+      "eco": "Eco D",
+      "barcode": "8901764061257",
+      "time": "15/11/2025, 2:27:44 am"
+    }
+  ],
+  "history": [
+    {
+      "title": "https://qr.page/g/2A5Fdgo3zgs",
+      "time": "15/11/2025, 3:08:43 am",
+      "nutri": "D",
+      "eco": "Eco D",
+      "points": 10
+    },
+    {
+      "title": "https://qr.page/g/2A5Fdgo3zgs",
+      "time": "15/11/2025, 3:08:10 am",
+      "nutri": "D",
+      "eco": "Eco A",
+      "points": 10
+    },
+    {
+      "title": "Product 8906023416366",
+      "time": "15/11/2025, 3:08:02 am",
+      "nutri": "A",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "PEPSICO.",
+      "time": "15/11/2025, 3:07:29 am",
+      "nutri": "E",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "PEPSICO.",
+      "time": "15/11/2025, 3:07:15 am",
+      "nutri": "E",
+      "eco": "Eco D",
+      "points": 10
+    },
+    {
+      "title": "Milk",
+      "time": "15/11/2025, 3:03:23 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "PEPSICO.",
+      "time": "15/11/2025, 3:01:17 am",
+      "nutri": "E",
+      "eco": "Eco C",
+      "points": 10
+    },
+    {
+      "title": "Product 8906023416366",
+      "time": "15/11/2025, 3:00:41 am",
+      "nutri": "C",
+      "eco": "Eco C",
+      "points": 10
+    },
+    {
+      "title": "Masala Munch",
+      "time": "15/11/2025, 2:29:22 am",
+      "nutri": "E",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "Diet Coke Can 250ml",
+      "time": "15/11/2025, 2:27:44 am",
+      "nutri": "C",
+      "eco": "Eco D",
+      "points": 10
+    },
+    {
+      "title": "Masala Munch",
+      "time": "15/11/2025, 2:26:33 am",
+      "nutri": "E",
+      "eco": "Eco D",
+      "points": 10
+    },
+    {
+      "title": "Kurkure",
+      "time": "15/11/2025, 1:39:20 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco C",
+      "points": 10
+    },
+    {
+      "title": "Product 859563003115",
+      "time": "15/11/2025, 1:30:21 am",
+      "nutri": "D",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "Kurkure",
+      "time": "15/11/2025, 1:29:33 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "Chewy spicy candies",
+      "time": "15/11/2025, 1:17:49 am",
+      "nutri": "E",
+      "eco": "Eco A",
+      "points": 10
+    },
+    {
+      "title": "Yogurt blends snack",
+      "time": "15/11/2025, 1:11:33 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "Chewy spicy candies",
+      "time": "15/11/2025, 1:11:25 am",
+      "nutri": "E",
+      "eco": "Eco D",
+      "points": 10
+    },
+    {
+      "title": "Chunk Light Tuna",
+      "time": "15/11/2025, 1:11:15 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "potato-chips",
+      "time": "15/11/2025, 12:59:24 am",
+      "nutri": "A",
+      "eco": "Eco D",
+      "points": 10
+    },
+    {
+      "title": "Product 859563003115",
+      "time": "15/11/2025, 12:59:09 am",
+      "nutri": "D",
+      "eco": "Eco A",
+      "points": 10
+    },
+    {
+      "title": "Yogurt blends snack",
+      "time": "15/11/2025, 12:53:07 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco A",
+      "points": 10
+    },
+    {
+      "title": "Chewy spicy candies",
+      "time": "15/11/2025, 12:53:00 am",
+      "nutri": "E",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "Chunk Light Tuna",
+      "time": "15/11/2025, 12:52:50 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco A",
+      "points": 10
+    },
+    {
+      "title": "Kurkure",
+      "time": "15/11/2025, 12:48:44 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco D",
+      "points": 10
+    },
+    {
+      "title": "Chewy spicy candies",
+      "time": "15/11/2025, 12:48:36 am",
+      "nutri": "E",
+      "eco": "Eco A",
+      "points": 10
+    },
+    {
+      "title": "Yogurt blends snack",
+      "time": "15/11/2025, 12:47:02 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco D",
+      "points": 10
+    },
+    {
+      "title": "Yogurt blends snack",
+      "time": "15/11/2025, 12:41:24 am",
+      "nutri": "UNKNOWN",
+      "eco": "Eco C",
+      "points": 10
+    },
+    {
+      "title": "Chewy spicy candies",
+      "time": "15/11/2025, 12:40:59 am",
+      "nutri": "E",
+      "eco": "Eco B",
+      "points": 10
+    },
+    {
+      "title": "Organic Raw Cane Sugar",
+      "time": "15/11/2025, 12:28:52 am",
+      "nutri": "D",
+      "eco": "Eco A",
+      "points": 10
+    }
+  ]
+}

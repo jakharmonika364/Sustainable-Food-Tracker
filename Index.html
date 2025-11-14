@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sustainable Food Tracker — Demo</title>
+  <style>
+    :root{
+      --bg:#f8f7f4;
+      --green-grad-start:#2bc07c;
+      --green-grad-end:#20b38c;
+      --accent-blue:#11a0f2;
+      --card:#ffffff;
+      --muted:#9aa3a0;
+      --radius:18px;
+      --soft-shadow: 0 6px 18px rgba(22,40,31,0.06);
+      --pill-shadow: 0 6px 10px rgba(16, 104, 74, 0.06);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#16302f;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      font-size:16px;
+      line-height:1.3;
+    }
+
+    /* Header / hero */
+    .hero{
+      background:linear-gradient(135deg,var(--green-grad-start),var(--green-grad-end));
+      color: #fff;
+      padding:36px 24px 72px;
+      border-bottom-left-radius:28px;
+      border-bottom-right-radius:28px;
+      position:relative;
+      overflow:visible;
+    }
+    .container{
+      width:100%;
+      max-width:980px;
+      margin:0 auto;
+    }
+    .hero-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:28px;
+      font-weight:700;
+      letter-spacing:-0.2px;
+    }
+    .brand p{margin:0; opacity:.95; font-size:14px; color: rgba(255,255,255,0.95);}
+
+    .eco-badge{
+      background:rgba(255,255,255,0.12);
+      padding:12px 18px;
+      border-radius:28px;
+      text-align:center;
+      min-width:112px;
+      box-shadow:var(--pill-shadow);
+    }
+    .eco-badge small{
+      display:block;font-size:12px;color:rgba(255,255,255,0.9);opacity:0.95;
+    }
+    .eco-badge .points{
+      font-weight:700;font-size:20px;color:#fff;margin-top:4px;
+    }
+
+    /* search area */
+    .hero-form{
+      margin-top:22px;
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .search{
+      flex:1 1 480px;
+      background:rgba(255,255,255,0.95);
+      border-radius:14px;
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      box-shadow:var(--soft-shadow);
+      gap:12px;
+    }
+    .search input{
+      border:0;outline:0;background:transparent;font-size:15px;width:100%;
+    }
+    .scan-btn{
+      background:var(--accent-blue);
+      color:#fff;
+      border-radius:14px;
+      padding:14px 28px;
+      font-weight:600;
+      border:0;
+      box-shadow: 0 10px 30px rgba(17,160,242,0.18);
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    /* page content */
+    main{
+      width:100%;
+      max-width:980px;
+      margin:28px auto 120px;
+      padding:0 18px;
+    }
+
+    h2.section-title{
+      font-size:20px;
+      margin:6px 6px 18px;
+      font-weight:700;
+    }
+
+    .cards{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      max-width:720px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow: 0 4px 14px rgba(21,36,33,0.04);
+      border:1px solid rgba(10,20,18,0.03);
+    }
+
+    .card .left{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .card .title{
+      font-weight:700;font-size:16px;
+    }
+    .card .meta{
+      color:var(--muted);font-size:13px;
+    }
+
+    .tags{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .pill{
+      padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px;
+      display:inline-flex;align-items:center;gap:8px;
+      box-shadow:0 6px 12px rgba(8,54,36,0.03);
+    }
+    .pill.health{ background: #e9fff4; color:#0a6b48;}
+    .pill.eco{ background:#e8f6ff; color:#0a6b48;}
+    .pill.small{ padding:6px 10px; font-size:13px; font-weight:600;}
+
+    /* bottom nav */
+    .bottom-nav{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:14px;
+      width:96%;
+      max-width:980px;
+      background:rgba(255,255,255,1);
+      border-radius:16px;
+      padding:10px 18px;
+      box-shadow:0 18px 40px rgba(12,30,25,0.06);
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+      gap:10px;
+      border:1px solid rgba(10,20,18,0.04);
+    }
+    .nav-item{
+      display:flex;flex-direction:column;align-items:center;gap:6px;color:#71857f;font-size:13px;text-decoration:none;
+    }
+    .nav-item.active{
+      color:#0f6b4e;
+      background:#e9fff4;
+      padding:8px 12px;border-radius:12px;
+    }
+    /* responsive */
+    @media (max-width:760px){
+      .hero{padding-bottom:110px;}
+      .search{flex-basis:100%;}
+      .scan-btn{flex-basis:100%;}
+      .hero-form{flex-direction:column;align-items:stretch;}
+      .eco-badge{min-width:86px;padding:10px 12px;}
+      main{margin-top:12px;}
+      .bottom-nav{width:96%;}
+    }
+
+    /* small utility */
+    .center{display:flex;align-items:center;justify-content:center;}
+    .logo-mark{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.16);display:inline-flex;align-items:center;justify-content:center;font-weight:700;}
+  </style>
+</head>
+<body>
+  <header class="hero" role="banner">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="logo-mark">SF</div>
+            <div>
+              <h1>Sustainable Food</h1>
+              <p>Track your eco-impact</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="eco-badge" aria-hidden>
+          <small>Eco Points</small>
+          <div class="points" id="ecoPoints">1,247</div>
+        </div>
+      </div>
+
+      <form class="hero-form" onsubmit="handleSearch(event)" aria-label="Search or scan product">
+        <label class="search" for="q" style="position:relative;">
+          <!-- search icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" stroke="#7f9b94" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 21l-4.35-4.35" stroke="#7f9b94" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input id="q" type="search" placeholder="Search for a product..." aria-label="Search product"/>
+        </label>
+
+        <button type="button" class="scan-btn" id="scanBtn" onclick="goToScanner()" aria-label="Scan barcode">
+          <!-- small barcode icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M3 7v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M7 7v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M11 7v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M15 7v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M19 7v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          Scan Barcode
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <span>Recent Scans</span>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;">
+          <input type="checkbox" id="carbonSaver" /> Carbon Saver
+        </label>
+      </h2>
+
+      <div class="cards" id="recentList">
+        <!-- cards inserted by JS -->
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+    <a href="Index.html" class="nav-item active" aria-current="page" aria-label="Home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 11.5L12 4l9 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 21h14V11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="scan.html" class="nav-item" aria-label="Scan">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M21 3v7M3 21v-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>Scan</span>
+    </a>
+    <a href="history.html" class="nav-item" aria-label="History">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M3 12a9 9 0 1 0 9-9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7v6l4 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>History</span>
+    </a>
+    <a href="rewards.html" class="nav-item" aria-label="Rewards">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M12 2l2.5 6L20 9l-5 3.8L16 20l-4-2.5L8 20l1-7.2L4 9l5.5-1L12 2z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Rewards</span>
+    </a>
+  </nav>
+
+  <script>
+    const recentList = document.getElementById('recentList');
+    const API_URL = 'http://localhost:3000/api';
+    let _apiOk = null;
+    async function apiAvailable(){
+      if (_apiOk !== null) return _apiOk;
+      try { const r = await fetch(`${API_URL}/health`, { cache:'no-store' }); _apiOk = r.ok; }
+      catch(e){ _apiOk = false; }
+      return _apiOk;
+    }
+
+    function createCard(item, index){
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.tabIndex = 0;
+      card.innerHTML = `
+        <div class="left">
+          <div class="title">${escapeHtml(item.title)}</div>
+          <div class="meta">${escapeHtml(item.time)}</div>
+        </div>
+        <div class="tags" aria-hidden>
+          <div class="pill health small">${escapeHtml(item.health)}</div>
+          <div class="pill eco small">${escapeHtml(item.eco)}</div>
+          ${typeof item.carbon === 'number' ? `<div class="pill small" style="background:#fff5e6;color:#9a6b00;">${item.carbon.toFixed(2)} kg CO2e</div>` : ''}
+          <button aria-label="Delete" title="Delete" style="margin-left:8px;border:0;background:#f7f7f7;color:#666;border-radius:8px;padding:6px 10px;cursor:pointer;" onclick="event.stopPropagation(); deleteRecent(${index});">✕</button>
+        </div>
+      `;
+      card.addEventListener('click', ()=> openDetail(item));
+      return card;
+    }
+
+    async function renderRecent(){
+      recentList.innerHTML = '';
+      let items = [];
+      try{
+        if (await apiAvailable()){
+          const r = await fetch(`${API_URL}/recent`, { cache:'no-store' });
+          items = await r.json();
+        } else {
+          items = JSON.parse(localStorage.getItem('recentScans')||'[]');
+        }
+      }catch(e){ items = JSON.parse(localStorage.getItem('recentScans')||'[]'); }
+
+      const saver = document.getElementById('carbonSaver');
+      const saverOn = saver && saver.checked;
+      if (saverOn) items = items.filter(it => typeof it.carbon === 'number' && it.carbon <= 0.7);
+
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'card';
+        empty.innerHTML = '<div class="left"><div class="title">No scans to show</div><div class="meta">Scan products or adjust the Carbon Saver filter</div></div>';
+        recentList.appendChild(empty);
+        return;
+      }
+      items.forEach((s, i) => recentList.appendChild(createCard(s, i)));
+    }
+
+    function openDetail(item){
+      alert(item.title + "\\n\\nHealth: " + item.health + "\\nEco: " + item.eco + "\\n\\n(Detail screen would open in full app.)");
+    }
+
+    function goToScanner(){
+      window.location.href = 'scan.html';
+    }
+
+    async function deleteRecent(index){
+      try{
+        if (await apiAvailable()){
+          await fetch(`${API_URL}/recent/${index}`, { method:'DELETE' });
+        } else {
+          const items = JSON.parse(localStorage.getItem('recentScans')||'[]');
+          if (index>=0 && index<items.length) {
+            items.splice(index,1);
+            localStorage.setItem('recentScans', JSON.stringify(items));
+          }
+        }
+      } finally {
+        renderRecent();
+      }
+    }
+
+    function handleSearch(e){
+      e.preventDefault();
+      const q = document.getElementById('q').value.trim();
+      if(!q) return alert("Type a product name to search.");
+      const item = { title: q, time: "Just now", health: "B", eco: "Eco B" };
+      const list = JSON.parse(localStorage.getItem('recentScans')||'[]');
+      list.unshift(item);
+      localStorage.setItem('recentScans', JSON.stringify(list.slice(0,10)));
+      renderRecent();
+      document.getElementById('q').value = '';
+    }
+
+    function navClick(e, name){
+      e.preventDefault();
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      // Demo simple behaviour
+      if(name==='scan') goToScanner();
+      else alert("Navigated to: " + name + " (demo)");
+    }
+
+    // helper to avoid basic XSS from demo prompt
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]; });
+    }
+
+    // API helpers above
+
+    // Fetch products from backend
+    async function fetchProducts() {
+      try {
+        const response = await fetch(`${API_URL}/products`);
+        if (!response.ok) {
+          throw new Error('Failed to fetch products');
+        }
+        return await response.json();
+      } catch (error) {
+        console.error('Error fetching products:', error);
+        // Fallback to sample data if API is not available
+        return [
+          { id: 1, name: 'Organic Banana', brand: 'Fresh Farms', category: 'Fruits', sustainability_score: 8, carbon_footprint: 0.2 },
+          { id: 2, name: 'Almond Milk', brand: 'Green Valley', category: 'Dairy Alternatives', sustainability_score: 7, carbon_footprint: 0.8 }
+        ];
+      }
+    }
+
+    // Keep minimal backend helpers (unused here)
+
+    // No inline scan flow on home; use scanner page
+
+    // Initialize the app
+    document.addEventListener('DOMContentLoaded', () => {
+      const saver = document.getElementById('carbonSaver');
+      if (saver) saver.addEventListener('change', renderRecent);
+      renderRecent();
+    });
+  </script>
+</body>
+</html>
